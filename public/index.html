@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>GPT-5 Crypto Bubbles Bot</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand">GPT-5 Crypto Bubbles Bot</div>
+    <div class="stats">
+      <div class="kpis">
+        <div class="kpi"><span class="label">Equity</span><span id="equity">—</span></div>
+        <div class="kpi">
+          <span class="label">Leverage</span>
+          <input id="leverage-input" type="number" min="1" step="1" value="8" class="input-inline" />
+          <button id="set-leverage" class="btn-set">Set</button>
+        </div>
+        <div class="kpi"><span class="label">Today PnL</span><span id="pnl-today">—</span></div>
+        <div class="kpi"><span class="label">Open Notional</span><span id="open-notional">—</span></div>
+        <div class="kpi"><span class="label">Open Trades</span><span id="contracts-count">—</span></div>
+        <div class="kpi"><span class="label">Total Trades Qty</span><span id="total-qty-usd">—</span></div>
+        <div class="kpi small"><span class="label">Server</span><span id="server-time">—</span></div>
+        <div class="kpi">
+          <span class="label">Position USD</span>
+          <input id="position-usd" type="number" min="5" step="1" value="100" class="input-inline" />
+          <button id="set-position" class="btn-set">Set</button>
+        </div>
+        <button id="reset-btn" class="btn-reset" title="Reset all state">Reset</button>
+      </div>
+    </div>
+    <div class="tuning">
+      <div class="kpi">
+        <span class="label">SL %</span>
+        <input id="sl-input" type="number" step="0.1" min="0" class="input-inline" />
+      </div>
+      <div class="kpi">
+        <span class="label">TP %</span>
+        <input id="tp-input" type="number" step="0.1" min="0" class="input-inline" />
+      </div>
+      <div class="kpi">
+        <span class="label">Trailing %</span>
+        <input id="trail-input" type="number" step="0.1" min="0" class="input-inline" />
+      </div>
+      <div class="kpi">
+        <span class="label">LT only</span>
+        <input id="lt-only" type="checkbox" />
+      </div>
+      <button id="set-risk" class="btn-set">Set</button>
+    </div>
+  </header>
+
+  <main class="app-main">
+    <section class="bubbles-card">
+      <div class="card-header">
+        <h2>Market Bubbles</h2>
+        <div class="legend">
+          <span class="dot green"></span> Rising
+          <span class="dot red"></span> Falling
+        </div>
+      </div>
+      <div id="bubble-chart"></div>
+    </section>
+
+    <section class="bars-card">
+      <div class="card-header">
+        <h2>Top Gainers (24h %)</h2>
+        <div class="legend" style="gap:6px;">
+          <span>Scale:</span>
+          <span>%CHG 24 HR</span>
+        </div>
+      </div>
+      <div id="gainers-chart"></div>
+    </section>
+
+    <!-- Two-column row: Daily PnL (left) + Open Positions (right) -->
+    <section class="row-two">
+      <section class="report-card">
+        <div class="card-header">
+          <h2>Daily PnL Report</h2>
+          <div class="legend" id="report-legend"></div>
+        </div>
+        <div id="report-chart"></div>
+        <div id="report-table"></div>
+      </section>
+      <section class="positions-card">
+        <div class="card-header">
+          <h2>Open Positions</h2>
+          <div class="legend">All open positions</div>
+        </div>
+        <div id="positions-table"></div>
+      </section>
+    </section>
+
+    <!-- Watchlist full width below the row -->
+    <section class="watchlist-card">
+      <div class="card-header">
+        <h2>Watchlist (top scores)</h2>
+        <div class="legend" id="watchlist-legend"></div>
+      </div>
+      <div id="watchlist-table"></div>
+    </section>
+
+    <section class="closed-card">
+      <div class="card-header">
+        <h2>Closed Trades</h2>
+        <div class="legend">Recent 100</div>
+      </div>
+      <div id="closed-table"></div>
+    </section>
+
+    <aside class="side-panel">
+      <div class="panel-card small">
+        <h3>Settings</h3>
+        <div id="settings"></div>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="app-footer">
+    Data: Bybit 24h tickers. Paper trading only. For research/education.
+  </footer>
+
+  <script src="/js/app.js"></script>
+</body>
+</html> 

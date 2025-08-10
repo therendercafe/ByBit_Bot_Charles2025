@@ -1,0 +1,52 @@
+{
+    "pollIntervalMs": 5000,
+    "categories": [
+        "linear"
+    ],
+    "quote": "USDT",
+    "minTurnover24hUSDT": 5000000,
+    "minChange24hPctLong": 3,
+    "minChange60sPctLong": 0.3,
+    "minChange24hPctShort": -3,
+    "minChange60sPctShort": -0.3,
+    "enableShorts": false,
+    "riskPerTradePct": 1,
+    "maxConcurrentTrades": 5,
+    "takeProfitPct": 30,
+    "stopLossPct": 15,
+    "trailingStopPct": 5,
+    "startingEquityUSDT": 10000,
+    "maxHistoryPoints": 120,
+    "leverage": 8,
+    "fixedPositionUSDT": 100,
+    "timeStopMs": 900000,
+    "timeStopMinGainPct": 0.5,
+    "breakevenTriggerPct": 5,
+    "breakevenBufferPct": 0.2,
+    "maxPerCategory": {
+        "spot": 5,
+        "linear": 5
+    },
+    "memeKeywords": [
+        "PEPE",
+        "DOGE",
+        "SHIB",
+        "FLOKI",
+        "BONK",
+        "WIF",
+        "PUMP",
+        "MOON",
+        "TRUMP",
+        "BOB",
+        "ELON",
+        "TURBO",
+        "MEME",
+        "1000"
+    ],
+    "maxMemePositions": 2,
+    "onlyLeveragedTokens": false,
+    "ltPatterns": [
+        "^[A-Z0-9]{2,}((2|3|4|5)L|(2|3|4|5)S)USDT$"
+    ],
+    "minTurnoverLTUSDT": 300000
+}
